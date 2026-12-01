@@ -40,7 +40,7 @@ CREATE TABLE agendamento (
     crm_medico VARCHAR(20) NOT NULL,
     data_hora_consulta DATETIME (DD-MM-AAAA HH:MM:SS) NOT NULL,
     data_hora_agendamento DATETIME (DD-MM-AAAA HH:MM:SS) NOT NULL,
-    valor_consulta VARCHAR(10) NOT NULL,
+    valor_consulta NUMERIC(10, 2) NOT NULL,
     PRIMARY KEY (codigo_paciente, crm_medico, data_hora_consulta),
     FOREIGN KEY (codigo_paciente) REFERENCES paciente(codigo),
     FOREIGN KEY (crm_medico) REFERENCES medico(crm)

@@ -8,7 +8,7 @@ INSERT INTO dbo.pessoa(cpf, email, nome, data_nasc, endereco, telefone) VALUES
 
 INSERT INTO dbo.paciente(codigo, senha, plano_saude, cpf) VALUES
     ('002', 'senha1', 'Não', '002'),
-    ('003', 'senha2', 'SIM', '003');
+    ('003', 'senha2', 'Sim', '003');
 
 INSERT INTO dbo.medico(crm, cpf) VALUES
     ('111', '001'),
@@ -25,10 +25,10 @@ INSERT INTO dbo.medicoEspecialidade(crm, id_especialidade) VALUES
     ('112', 03);
 
 INSERT INTO dbo.agendamento(codigo_paciente, crm_medico, data_hora_consulta, data_hora_agendamento, valor_consulta) VALUES
-    ('002', '111', '14-04-1782 16:00:00', '14-03-1782 10:04:45', 'R$ 80,00'),
-    ('002', '112', '15-04-1782 10:00:00', '14-03-1782 10:04:45', 'R$ 100,00'),
-    ('002', '112', '17-05-1783 08:00:00', '10-05-1783 16:32:00', 'R$ 100,00'),
-    ('003', '111', '17-05-1783 08:30:00', '09-05-1783 09:05:56', 'R$ 0,00');
+    ('002', '111', '14-04-1782 16:00:00', '14-03-1782 10:04:45',  80,00),
+    ('002', '112', '15-04-1782 10:00:00', '14-03-1782 10:04:45', 100,00),
+    ('002', '112', '17-05-1783 08:00:00', '10-05-1783 16:32:00', 100,00),
+    ('003', '111', '17-05-1783 08:30:00', '09-05-1783 09:05:56', 0,00);
 
 ---------------- UPDATES ---------------
 
@@ -47,7 +47,7 @@ WHERE telefone IS NOT NULL;
 
 UPDATE dbo.agendamento 
 SET data_hora_consulta = DATEADD(DAY, 2, data_hora_consulta)
-    valor_consulta = 'R$ 150,00'
+    valor_consulta = 150,00
 WHERE CAST(data_hora_consulta AS DATE) = '17-05-1783';
 
 UPDATE dbo.medicoEspecialidade
@@ -74,7 +74,7 @@ WHERE crm_medico IN (
 AND valor_consulta = 'R$ 0,00';
 
 DELETE FROM dbo.paciente
-WHERE plano_saude = 'SIM'
+WHERE plano_saude = 'Sim'
 OR cpf IN (
     SELECT cpf 
     FROM dbo.pessoa 
